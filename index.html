@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazen Medhat — Barista & Coffee Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #0e0805;
+    --dark-roast: #1c1009;
+    --medium-roast: #2e1b0e;
+    --crema: #c8903a;
+    --gold: #d4a853;
+    --gold-light: #e8c47a;
+    --cream: #f5ede0;
+    --muted: #8b7460;
+    --subtle: #4a3528;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+ 
+  body.ar {
+    font-family: 'Cairo', sans-serif;
+  }
+ 
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+ 
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    backdrop-filter: blur(20px);
+    background: rgba(14,8,5,0.7);
+    border-bottom: 1px solid rgba(212,168,83,0.1);
+  }
+ 
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+ 
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+ 
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+ 
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+ 
+  .nav-links a:hover { color: var(--gold); }
+ 
+  .lang-toggle {
+    background: none;
+    border: 1px solid rgba(212,168,83,0.4);
+    color: var(--gold);
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+ 
+  .lang-toggle:hover {
+    background: rgba(212,168,83,0.1);
+  }
+ 
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    padding: 0 80px 0 60px;
+    gap: 60px;
+  }
+ 
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 40% 50%, rgba(46,27,14,0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,144,58,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 85% 50%, rgba(212,168,83,0.04) 0%, transparent 60%);
+  }
+ 
+  .coffee-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.08);
+  }
+  .ring-1 { width: 480px; height: 480px; right: 60px; top: 50%; transform: translateY(-50%); }
+  .ring-2 { width: 340px; height: 340px; right: 130px; top: 50%; transform: translateY(-50%); }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    animation: fadeUp 1s ease both;
+    flex: 1;
+  }
+ 
+  /* ── CIRCLE PHOTO (right side) ── */
+  .hero-photo-panel {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    animation: fadeUp 1.2s ease both;
+  }
+ 
+  /* ════════════════════════════════════════
+     📸 PHOTO PLACEHOLDER
+     To add your photo: replace the <span class="photo-initials">
+     with: <img src="YOUR_PHOTO.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+     ════════════════════════════════════════ */
+  .photo-frame {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--medium-roast) 0%, var(--dark-roast) 100%);
+    border: 2px solid rgba(212,168,83,0.5);
+    box-shadow:
+      0 0 0 8px rgba(212,168,83,0.06),
+      0 0 0 16px rgba(212,168,83,0.03),
+      0 20px 60px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.4s, border-color 0.4s;
+  }
+ 
+  .photo-frame:hover {
+    border-color: rgba(212,168,83,0.8);
+    box-shadow:
+      0 0 0 8px rgba(212,168,83,0.1),
+      0 0 0 16px rgba(212,168,83,0.05),
+      0 24px 70px rgba(0,0,0,0.6);
+  }
+ 
+  .photo-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(212,168,83,0.35);
+    font-style: italic;
+    line-height: 1;
+    user-select: none;
+  }
+ 
+  .photo-hint {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(14,8,5,0.82);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+ 
+  .photo-frame:hover .photo-hint { opacity: 1; }
+ 
+  .photo-hint-icon { font-size: 1.6rem; }
+ 
+  .photo-hint-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    padding: 0 16px;
+    line-height: 1.7;
+  }
+ 
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+ 
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+ 
+  h1.hero-name span {
+    color: var(--gold);
+    font-style: italic;
+  }
+ 
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+ 
+  body.ar .hero-title {
+    font-family: 'Cairo', sans-serif;
+    font-style: normal;
+    font-weight: 300;
+  }
+ 
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,237,224,0.65);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+ 
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 44px;
+  }
+ 
+  .stat { text-align: left; }
+  body.ar .stat { text-align: right; }
+ 
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+ 
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 32px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+ 
+  .hero-cta:hover::before { transform: scaleX(1); }
+  .hero-cta:hover { color: var(--espresso); }
+  .hero-cta span { position: relative; z-index: 1; }
+ 
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 60px; }
+ 
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+ 
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+ 
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(212,168,83,0.3), transparent);
+  }
+ 
+  body.ar .section-line {
+    background: linear-gradient(to left, rgba(212,168,83,0.3), transparent);
+  }
+ 
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+ 
+  body.ar h2.section-title {
+    font-family: 'Cairo', sans-serif;
+  }
+ 
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--dark-roast);
+    border-top: 1px solid rgba(212,168,83,0.08);
+    border-bottom: 1px solid rgba(212,168,83,0.08);
+  }
+ 
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+ 
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+ 
+  body.ar .about-text h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2rem;
+  }
+ 
+  .about-text h2 em { color: var(--gold); font-style: italic; }
+  body.ar .about-text h2 em { font-style: normal; }
+ 
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(245,237,224,0.65);
+    margin-bottom: 16px;
+  }
+ 
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+ 
+  .tag {
+    padding: 6px 16px;
+    border: 1px solid rgba(212,168,83,0.25);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border-radius: 100px;
+  }
+ 
+  .coffee-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: rgba(245,237,224,0.4);
+    border-left: 2px solid var(--gold);
+    padding-left: 28px;
+  }
+ 
+  body.ar .coffee-quote {
+    font-family: 'Cairo', sans-serif;
+    font-style: normal;
+    font-size: 1.2rem;
+    border-left: none;
+    border-right: 2px solid var(--gold);
+    padding-left: 0;
+    padding-right: 28px;
+  }
+ 
+  .coffee-quote strong {
+    display: block;
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+ 
+  body.ar .coffee-quote strong {
+    font-family: 'Cairo', sans-serif;
+    letter-spacing: 0;
+  }
+ 
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--espresso); }
+ 
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+ 
+  .exp-card {
+    background: var(--dark-roast);
+    padding: 36px 32px;
+    border: 1px solid rgba(212,168,83,0.07);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+ 
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--crema), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+ 
+  .exp-card:hover::before { transform: scaleX(1); }
+  .exp-card:hover { background: rgba(46,27,14,0.9); transform: translateY(-4px); }
+ 
+  .exp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(212,168,83,0.08);
+    position: absolute;
+    top: 16px; right: 20px;
+    line-height: 1;
+  }
+ 
+  .exp-icon { font-size: 1.5rem; margin-bottom: 16px; display: block; }
+ 
+  .exp-place {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+ 
+  .exp-role {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+ 
+  body.ar .exp-role { letter-spacing: 0; }
+ 
+  .exp-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,237,224,0.5);
+  }
+ 
+  /* ─── SPECIALTY ─── */
+  #specialty {
+    background: var(--medium-roast);
+    border-top: 1px solid rgba(212,168,83,0.1);
+    border-bottom: 1px solid rgba(212,168,83,0.1);
+  }
+ 
+  .specialty-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+ 
+  .specialty-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: rgba(212,168,83,0.1);
+    border: 1px solid rgba(212,168,83,0.3);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+ 
+  .specialty-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+ 
+  body.ar .specialty-text h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2rem;
+  }
+ 
+  .specialty-text h2 em { color: var(--gold); font-style: italic; }
+  body.ar .specialty-text h2 em { font-style: normal; }
+ 
+  .specialty-text p {
+    font-size: 0.93rem;
+    line-height: 1.85;
+    color: rgba(245,237,224,0.6);
+  }
+ 
+  /* V60 visual card */
+  .v60-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+ 
+  .v60-card {
+    background: rgba(14,8,5,0.6);
+    border: 1px solid rgba(212,168,83,0.2);
+    padding: 48px 40px;
+    text-align: center;
+    width: 100%;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .v60-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(212,168,83,0.06) 0%, transparent 60%);
+  }
+ 
+  .v60-card:hover { border-color: rgba(212,168,83,0.4); }
+ 
+  .v60-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+ 
+  .v60-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+ 
+  .v60-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+ 
+  .v60-details {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+ 
+  .v60-detail {
+    padding: 6px 14px;
+    border: 1px solid rgba(212,168,83,0.15);
+    font-size: 0.72rem;
+    color: rgba(245,237,224,0.55);
+    border-radius: 4px;
+  }
+ 
+  /* ─── SKILLS ─── */
+  #skills { background: var(--espresso); }
+ 
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(212,168,83,0.06);
+    border: 1px solid rgba(212,168,83,0.06);
+  }
+ 
+  .skill-item {
+    background: var(--espresso);
+    padding: 32px 28px;
+    transition: background 0.3s;
+  }
+ 
+  .skill-item:hover { background: var(--dark-roast); }
+ 
+  .skill-icon { font-size: 1.4rem; margin-bottom: 12px; display: block; }
+ 
+  .skill-name {
+    font-size: 0.88rem;
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+ 
+  .skill-bar-wrap {
+    height: 2px;
+    background: rgba(212,168,83,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--crema), var(--gold));
+    animation: barFill 1.5s ease both;
+  }
+ 
+  @keyframes barFill { from { width: 0; } }
+ 
+  .skill-level {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+  }
+ 
+  /* ─── LANGUAGES ─── */
+  #languages {
+    background: var(--dark-roast);
+    border-top: 1px solid rgba(212,168,83,0.08);
+  }
+ 
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+ 
+  .lang-card {
+    padding: 40px 32px;
+    border: 1px solid rgba(212,168,83,0.12);
+    text-align: center;
+    transition: all 0.3s;
+  }
+ 
+  .lang-card:hover { border-color: rgba(212,168,83,0.4); }
+ 
+  .lang-flag { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+ 
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+ 
+  body.ar .lang-name { font-family: 'Cairo', sans-serif; }
+ 
+  .lang-level {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1px solid var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+ 
+  .lang-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+ 
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--espresso);
+    text-align: center;
+    padding: 120px 60px;
+    border-top: 1px solid rgba(212,168,83,0.08);
+  }
+ 
+  .contact-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+ 
+  #contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+ 
+  body.ar #contact h2 { font-family: 'Cairo', sans-serif; }
+ 
+  #contact h2 em { color: var(--gold); font-style: italic; }
+  body.ar #contact h2 em { font-style: normal; }
+ 
+  #contact > p {
+    font-size: 0.95rem;
+    color: rgba(245,237,224,0.5);
+    margin-bottom: 48px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+ 
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+ 
+  .contact-item { text-align: center; }
+ 
+  .contact-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+ 
+  body.ar .contact-label { letter-spacing: 0; }
+ 
+  .contact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+  }
+ 
+  .contact-value a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+ 
+  .contact-value a:hover { color: var(--gold); }
+ 
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 30px 60px;
+    background: var(--dark-roast);
+    border-top: 1px solid rgba(212,168,83,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+  }
+ 
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section, #contact { padding: 70px 24px; }
+    #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; min-height: auto; }
+    .hero-photo-panel { display: none; }
+    .about-grid, .specialty-inner, .lang-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 24px; }
+    .ring-1, .ring-2 { display: none; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+    .contact-info { gap: 32px; }
+  }
+ 
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Mazen.</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about"    data-en="About"     data-ar="عني">About</a></li>
+      <li><a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a></li>
+      <li><a href="#specialty"  data-en="Specialty"  data-ar="اسبشيالتي">Specialty</a></li>
+      <li><a href="#skills"   data-en="Skills"    data-ar="المهارات">Skills</a></li>
+      <li><a href="#contact"  data-en="Contact"   data-ar="تواصل">Contact</a></li>
+    </ul>
+    <button class="lang-toggle" id="langBtn">عربي</button>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="coffee-ring ring-1"></div>
+  <div class="coffee-ring ring-2"></div>
+ 
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-en="Barista &amp; Coffee Specialist" data-ar="باريستا ومتخصص في القهوة">Barista &amp; Coffee Specialist</div>
+ 
+    <h1 class="hero-name">Mazen<br><span>Medhat</span></h1>
+ 
+    <p class="hero-title" data-en="4 Years Behind the Bar — Every Cup, a Craft" data-ar="٤ سنوات خلف البار — كل كوب، حرفة">4 Years Behind the Bar — Every Cup, a Craft</p>
+ 
+    <p class="hero-desc" data-en="A dedicated barista with four years of hands-on experience across Egypt's leading coffee venues. Known for consistent quality, clean technique, and a genuine passion for the art of coffee." data-ar="باريستا متمكن بخبرة أربع سنوات في أبرز كافيهات مصر. معروف بجودة ثابتة، تقنية احترافية، وشغف حقيقي بصناعة القهوة.">A dedicated barista with four years of hands-on experience across Egypt's leading coffee venues. Known for consistent quality, clean technique, and a genuine passion for the art of coffee.</p>
+ 
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label" data-en="Venues Worked" data-ar="أماكن عمل">Venues Worked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18</div>
+        <div class="stat-label" data-en="Years Old" data-ar="سنة عمره">Years Old</div>
+      </div>
+    </div>
+ 
+    <a href="#contact" class="hero-cta"><span data-en="☕ Get in Touch" data-ar="☕ تواصل معي">☕ Get in Touch</span></a>
+  </div>
+ 
+  <!-- Large portrait photo panel -->
+  <div class="hero-photo-panel">
+    <div class="photo-frame">
+      <span class="photo-initials">M</span>
+      <div class="photo-add-label" data-en="Your photo goes here" data-ar="صورتك هنا"><img src="img/6.jpg" alt=""></div>
+      <div class="photo-hint">
+        <span class="photo-hint-icon">📷</span>
+        <span class="photo-hint-text" data-en="Add your photo here" data-ar="">Add your photo here</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 data-en="Coffee is not just a <em>drink</em> — it's a conversation." data-ar="القهوة مش بس <em>مشروب</em> — هي محادثة.">Coffee is not just a <em>drink</em> — it's a conversation.</h2>
+      <p data-en="I'm Mazen Medhat, a barista from Egypt with four years of experience delivering exceptional coffee experiences. I've worked in fast-paced café environments and intimate specialty settings alike — adapting my technique to match every venue's culture." data-ar="أنا مازن مدحت، باريستا مصري عندي أربع سنوات خبرة في تقديم تجارب قهوة استثنائية. اشتغلت في بيئات كافيه متسارعة ومحلات اسبشيالتي دافية — بتكيّف أسلوبي مع طبيعة كل مكان.">I'm Mazen Medhat, a barista from Egypt with four years of experience delivering exceptional coffee experiences. I've worked in fast-paced café environments and intimate specialty settings alike — adapting my technique to match every venue's culture.</p>
+      <p data-en="My background spans traditional espresso-based drinks, milk texturing, latte art, and specialty V60 brewing. I take pride in consistency, cleanliness, and reading what each customer needs — before they even say it." data-ar="خلفيتي تشمل مشاريب الإسبريسو التقليدية، رغوة الحليب، لاتيه آرت، وتحضير الـ V60 الاسبشيالتي. أفتخر بالثبات في الجودة ونظافة العمل وفهم احتياجات الزبون قبل ما يقولها.">My background spans traditional espresso-based drinks, milk texturing, latte art, and specialty V60 brewing. I take pride in consistency, cleanliness, and reading what each customer needs — before they even say it.</p>
+      <div class="about-tags">
+        <span class="tag" data-en="Espresso Craft"    data-ar="صناعة الإسبريسو">Espresso Craft</span>
+        <span class="tag" data-en="Latte Art"         data-ar="لاتيه آرت">Latte Art</span>
+        <span class="tag" data-en="V60 Brewing"       data-ar="تحضير V60">V60 Brewing</span>
+        <span class="tag" data-en="Specialty Coffee"  data-ar="اسبشيالتي كوفي">Specialty Coffee</span>
+        <span class="tag" data-en="Team Player"       data-ar="روح الفريق">Team Player</span>
+        <span class="tag" data-en="Egypt"             data-ar="مصر">Egypt</span>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="coffee-quote" data-en='"The best baristas don't just make coffee — they make people feel welcome before the first sip." <strong>— My guiding principle</strong>' data-ar='"أحسن الباريستا مش بس بيعملوا قهوة — بيخلوا الناس تحس إنها في بيتها قبل أول رشفة." <strong>— مبدئي</strong>'>"The best baristas don't just make coffee — they make people feel welcome before the first sip."
+        <strong>— My guiding principle</strong>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-label" data-en="Career Journey" data-ar="مسيرة العمل">Career Journey</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title reveal" style="margin-bottom: 48px;" data-en='Where I&apos;ve <em style="color:var(--gold);font-style:italic;">Crafted</em>' data-ar='الأماكن اللي <em style="color:var(--gold);">اشتغلت</em> فيها'>Where I've <em style="color:var(--gold);font-style:italic;">Crafted</em></h2>
+ 
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <span class="exp-num">01</span>
+      <span class="exp-icon">🍵</span>
+      <div class="exp-place">Tea House</div>
+      <div class="exp-role" data-en="Barista" data-ar="باريستا">Barista</div>
+      <p class="exp-desc" data-en="Developed foundational skills in beverage preparation, service efficiency, and maintaining high customer satisfaction in a busy environment." data-ar="طورت المهارات الأساسية في تحضير المشاريب، كفاءة الخدمة، والحفاظ على رضا الزبائن في بيئة مزدحمة.">Developed foundational skills in beverage preparation, service efficiency, and maintaining high customer satisfaction in a busy environment.</p>
+    </div>
+ 
+    <div class="exp-card reveal">
+      <span class="exp-num">02</span>
+      <span class="exp-icon">☕</span>
+      <div class="exp-place">Jaffy</div>
+      <div class="exp-role" data-en="Barista" data-ar="باريستا">Barista</div>
+      <p class="exp-desc" data-en="Strengthened espresso technique and milk steaming in a dynamic café setting. Gained experience working under pressure during peak service hours." data-ar="عمّقت تقنية الإسبريسو وتبخير الحليب في بيئة كافيه نشطة. اكتسبت خبرة العمل تحت الضغط خلال أوقات الذروة.">Strengthened espresso technique and milk steaming in a dynamic café setting. Gained experience working under pressure during peak service hours.</p>
+    </div>
+ 
+    <div class="exp-card reveal">
+      <span class="exp-num">03</span>
+      <span class="exp-icon">🌿</span>
+      <div class="exp-place">Sofia</div>
+      <div class="exp-role" data-en="Barista" data-ar="باريستا">Barista</div>
+      <p class="exp-desc" data-en="Contributed to a refined café experience with a focus on presentation quality, team coordination, and maintaining brand consistency." data-ar="ساهمت في تقديم تجربة كافيه راقية مع التركيز على جودة التقديم، التنسيق مع الفريق، والحفاظ على هوية المكان.">Contributed to a refined café experience with a focus on presentation quality, team coordination, and maintaining brand consistency.</p>
+    </div>
+ 
+    <div class="exp-card reveal">
+      <span class="exp-num">04</span>
+      <span class="exp-icon">🚀</span>
+      <div class="exp-place">Master on the Go</div>
+      <div class="exp-role" data-en="Barista" data-ar="باريستا">Barista</div>
+      <p class="exp-desc" data-en="Thrived in a fast-paced takeaway format. Mastered speed without compromising quality — essential in high-volume café operations." data-ar="أبليت بشكل ممتاز في بيئة التيك أواي سريعة الإيقاع. أتقنت السرعة دون التضحية بالجودة — مهارة أساسية في العمليات عالية الحجم.">Thrived in a fast-paced takeaway format. Mastered speed without compromising quality — essential in high-volume café operations.</p>
+    </div>
+ 
+    <div class="exp-card reveal">
+      <span class="exp-num">05</span>
+      <span class="exp-icon">✨</span>
+      <div class="exp-place">Cafe Nook</div>
+      <div class="exp-role" data-en="Barista" data-ar="باريستا">Barista</div>
+      <p class="exp-desc" data-en="Delivered a consistent, community-focused café experience. Built regulars' trust through remembering preferences and delivering warm, personal service." data-ar="قدمت تجربة كافيه ثابتة ومجتمعية. بنيت ثقة الزبائن الدائمين من خلال تذكّر تفضيلاتهم وتقديم خدمة دافئة وشخصية.">Delivered a consistent, community-focused café experience. Built regulars' trust through remembering preferences and delivering warm, personal service.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- SPECIALTY -->
+<section id="specialty">
+  <div class="specialty-inner">
+    <div class="specialty-text reveal">
+      <span class="specialty-badge" data-en="⭐ Specialty Background" data-ar="⭐ خلفية اسبشيالتي">⭐ Specialty Background</span>
+      <h2 data-en='<em>V60</em> Pour Over — Specialty Experience' data-ar='تحضير <em>V60</em> — خبرة الاسبشيالتي'><em>V60</em> Pour Over — Specialty Experience</h2>
+      <p data-en="Beyond conventional café work, I spent three months immersed in the world of specialty coffee — where I trained specifically on V60 pour over brewing, learning precision water temperature, grind size, bloom technique, and extraction ratios that bring out the best in each origin." data-ar="بعيداً عن الكافيه التقليدي، قضيت ثلاثة شهور غارقاً في عالم الاسبشيالتي كوفي — حيث تدربت تحديداً على تحضير الـ V60، وتعلمت دقة درجة حرارة الماء، حجم الطحن، تقنية البلوم، ونسب الاستخراج اللي بتطلع أحسن ما في كل أوريجن.">Beyond conventional café work, I spent three months immersed in the world of specialty coffee — where I trained specifically on V60 pour over brewing, learning precision water temperature, grind size, bloom technique, and extraction ratios that bring out the best in each origin.</p>
+      <p style="margin-top: 16px;" data-en="This sharpened my palate, deepened my technical knowledge, and gave me a genuine appreciation for coffee as a craft — not just a commodity." data-ar="هذا صقل حاسّتي الذوقية، عمّق معرفتي التقنية، ومنحني تقديراً حقيقياً للقهوة كحرفة — مش مجرد منتج.">This sharpened my palate, deepened my technical knowledge, and gave me a genuine appreciation for coffee as a craft — not just a commodity.</p>
+    </div>
+ 
+    <div class="v60-showcase reveal">
+      <div class="v60-card">
+        <span class="v60-icon">☕</span>
+        <div class="v60-title">V60 Pour Over</div>
+        <div class="v60-sub" data-en="Specialty Brewing Method" data-ar="طريقة تحضير اسبشيالتي">Specialty Brewing Method</div>
+        <div class="v60-details">
+          <span class="v60-detail" data-en="Bloom Technique" data-ar="تقنية البلوم">Bloom Technique</span>
+          <span class="v60-detail" data-en="Grind Calibration" data-ar="ضبط الطحن">Grind Calibration</span>
+          <span class="v60-detail" data-en="Extraction Ratios" data-ar="نسب الاستخراج">Extraction Ratios</span>
+          <span class="v60-detail" data-en="Origin Profiling" data-ar="ملف الأوريجن">Origin Profiling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-label" data-en="Core Competencies" data-ar="المهارات الأساسية">Core Competencies</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title reveal" style="margin-bottom: 48px;" data-en='What I <em style="color:var(--gold);font-style:italic;">Bring</em>' data-ar='ما أقدمه <em style="color:var(--gold);">لك</em>'>What I <em style="color:var(--gold);font-style:italic;">Bring</em></h2>
+ 
+  <div class="skills-grid">
+    <div class="skill-item reveal">
+      <span class="skill-icon">☕</span>
+      <div class="skill-name" data-en="Espresso Extraction" data-ar="استخراج الإسبريسو">Espresso Extraction</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+      <div class="skill-level" data-en="Expert" data-ar="خبير">Expert</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">🥛</span>
+      <div class="skill-name" data-en="Milk Steaming & Texturing" data-ar="تبخير وتكوين الحليب">Milk Steaming & Texturing</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+      <div class="skill-level" data-en="Advanced" data-ar="متقدم">Advanced</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">🎨</span>
+      <div class="skill-name" data-en="Latte Art" data-ar="لاتيه آرت">Latte Art</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+      <div class="skill-level" data-en="Proficient" data-ar="متمكن">Proficient</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">💧</span>
+      <div class="skill-name" data-en="V60 Pour Over" data-ar="تحضير V60">V60 Pour Over</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+      <div class="skill-level" data-en="Proficient" data-ar="متمكن">Proficient</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">⚙️</span>
+      <div class="skill-name" data-en="Grinder Calibration" data-ar="ضبط الطاحنة">Grinder Calibration</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+      <div class="skill-level" data-en="Advanced" data-ar="متقدم">Advanced</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">🤝</span>
+      <div class="skill-name" data-en="Customer Relations" data-ar="خدمة الزبائن">Customer Relations</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+      <div class="skill-level" data-en="Expert" data-ar="خبير">Expert</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">⚡</span>
+      <div class="skill-name" data-en="High-Volume Service" data-ar="الخدمة تحت الضغط">High-Volume Service</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+      <div class="skill-level" data-en="Expert" data-ar="خبير">Expert</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">🧹</span>
+      <div class="skill-name" data-en="Equipment Maintenance" data-ar="صيانة المعدات">Equipment Maintenance</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      <div class="skill-level" data-en="Advanced" data-ar="متقدم">Advanced</div>
+    </div>
+    <div class="skill-item reveal">
+      <span class="skill-icon">📋</span>
+      <div class="skill-name" data-en="Menu Knowledge & Upselling" data-ar="معرفة المنيو والترويج">Menu Knowledge & Upselling</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+      <div class="skill-level" data-en="Advanced" data-ar="متقدم">Advanced</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-header reveal">
+    <span class="section-label" data-en="Communication" data-ar="التواصل">Communication</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title reveal" style="margin-bottom: 48px;" data-en='Languages I <em style="color:var(--gold);font-style:italic;">Speak</em>' data-ar='اللغات اللي <em style="color:var(--gold);">بتكلمها</em>'>Languages I <em style="color:var(--gold);font-style:italic;">Speak</em></h2>
+ 
+  <div class="lang-grid">
+    <div class="lang-card reveal">
+      <span class="lang-flag">🇪🇬</span>
+      <div class="lang-name" data-en="Arabic" data-ar="العربية">Arabic</div>
+      <span class="lang-level" data-en="Native" data-ar="اللغة الأم">Native</span>
+      <p class="lang-desc" data-en="Mother tongue. Full fluency in Egyptian Arabic." data-ar="اللغة الأم. طلاقة كاملة في اللهجة المصرية.">Mother tongue. Full fluency in Egyptian Arabic.</p>
+    </div>
+    <div class="lang-card reveal">
+      <span class="lang-flag">🇬🇧</span>
+      <div class="lang-name" data-en="English" data-ar="الإنجليزية">English</div>
+      <span class="lang-level" data-en="A2 — Conversational" data-ar="A2 — محادثة">A2 — Conversational</span>
+      <p class="lang-desc" data-en="Comfortable handling orders and basic workplace communication in English." data-ar="مرتاح في التعامل مع الطلبات والتواصل الأساسي في بيئة العمل بالإنجليزي.">Comfortable handling orders and basic workplace communication in English.</p>
+    </div>
+    <div class="lang-card reveal">
+      <span class="lang-flag">🇩🇪</span>
+      <div class="lang-name" data-en="German" data-ar="الألمانية">German</div>
+      <span class="lang-level" data-en="A2 — Learning" data-ar="A2 — قيد التعلم">A2 — Learning</span>
+      <p class="lang-desc" data-en="Actively learning German. Able to handle basic greetings and simple exchanges." data-ar="بتعلم الألماني بجدية. قادر على التحية والمحادثات البسيطة.">Actively learning German. Able to handle basic greetings and simple exchanges.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-eyebrow" data-en="Let's Work Together" data-ar="لنتعاون معاً">Let's Work Together</p>
+  <h2 data-en='Ready for the <em>next</em><br>great café?' data-ar='مستعد للفرصة <em>الجاية</em>؟'>Ready for the <em>next</em><br>great café?</h2>
+  <p data-en="I'm actively looking for my next opportunity. Whether you're running a specialty café, a hotel, or a restaurant — I bring consistency, craft, and genuine hospitality to every shift." data-ar="بدور على فرصتي الجاية. سواء كنت بتدير اسبشيالتي كافيه، فندق، أو مطعم — بجيب ثبات في الجودة، حرفية، وضيافة حقيقية في كل شيفت.">I'm actively looking for my next opportunity. Whether you're running a specialty café, a hotel, or a restaurant — I bring consistency, craft, and genuine hospitality to every shift.</p>
+ 
+  <div class="contact-info reveal">
+    <div class="contact-item">
+      <div class="contact-label" data-en="Location" data-ar="الموقع">Location</div>
+      <div class="contact-value" data-en="Egypt" data-ar="مصر">Egypt</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label" data-en="Phone" data-ar="الهاتف">Phone</div>
+      <div class="contact-value"><a href="tel:+201021905334">+20 102 190 5334</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label" data-en="Facebook" data-ar="فيسبوك">Facebook</div>
+      <div class="contact-value"><a href="https://www.facebook.com/Mazen.Medht" target="_blank">Mazen Medht</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label" data-en="Available For" data-ar="متاح لـ">Available For</div>
+      <div class="contact-value" data-en="Full-time · Part-time" data-ar="دوام كامل · جزئي">Full-time · Part-time</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <span data-en="© 2025 Mazen Medhat — Barista Portfolio" data-ar="© 2025 مازن مدحت — بورتفوليو باريستا">© 2025 Mazen Medhat — Barista Portfolio</span>
+  <span data-en="Egypt" data-ar="مصر">Egypt</span>
+</footer>
+ 
+<script>
+  // ─── SCROLL REVEAL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+ 
+  // ─── BILINGUAL TOGGLE ───
+  let isAr = false;
+  const langBtn = document.getElementById('langBtn');
+ 
+  langBtn.addEventListener('click', () => {
+    isAr = !isAr;
+    const html = document.documentElement;
+    const body = document.body;
+ 
+    if (isAr) {
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+      body.classList.add('ar');
+      langBtn.textContent = 'English';
+    } else {
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+      body.classList.remove('ar');
+      langBtn.textContent = 'عربي';
+    }
+ 
+    // Swap all translatable text
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      const newContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      el.innerHTML = newContent;
+    });
+  });
+</script>
+</body>
+</html>
